@@ -6,25 +6,35 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: "/admin/",
-        crawlDelay: 1,
+        disallow: ["/admin/", "/api/", "/auth/"],
       },
       {
-        userAgent: "NaverBot",
+        userAgent: "Googlebot",
         allow: "/",
-        disallow: "/admin/",
+        disallow: ["/admin/", "/api/", "/auth/"],
       },
       {
         userAgent: "Yeti",
         allow: "/",
-        disallow: "/admin/",
+        disallow: ["/admin/", "/api/", "/auth/"],
+      },
+      {
+        userAgent: "NaverBot",
+        allow: "/",
+        disallow: ["/admin/", "/api/", "/auth/"],
       },
       {
         userAgent: "Daumoa",
         allow: "/",
-        disallow: "/admin/",
+        disallow: ["/admin/", "/api/", "/auth/"],
+      },
+      {
+        userAgent: "Bingbot",
+        allow: "/",
+        disallow: ["/admin/", "/api/", "/auth/"],
       },
     ],
     sitemap: "https://samulparliament.com/sitemap.xml",
+    host: "https://samulparliament.com",
   };
 }

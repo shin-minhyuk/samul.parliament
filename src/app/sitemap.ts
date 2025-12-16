@@ -1,69 +1,112 @@
 import { MetadataRoute } from "next";
+import { createClient } from "@supabase/supabase-js";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// 서버 사이드에서 사용할 Supabase 클라이언트
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://samulparliament.com";
   const now = new Date();
 
-  // 정적 페이지들은 고정된 날짜 사용
-  const staticPageDate = new Date("2025-08-31");
-
-  // 동적 콘텐츠 페이지들은 현재 날짜 사용
-  const dynamicContentDate = now;
-
-  return [
+  // 정적 페이지들
+  const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: staticPageDate, // 메인 페이지는 수동 업데이트시에만 변경
-      changeFrequency: "monthly",
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/info`,
-      lastModified: staticPageDate, // 프로젝트 소개는 거의 변경되지 않음
+      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/schedule`,
-      lastModified: staticPageDate, // 일정 정보는 수동으로 관리
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/organization`,
-      lastModified: staticPageDate, // 조직 정보는 거의 변경되지 않음
+      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/recruitment`,
-      lastModified: staticPageDate, // 모집 정보는 수동으로 관리
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/archive`,
-      lastModified: dynamicContentDate, // 아카이브는 새 콘텐츠가 추가될 수 있음
-      changeFrequency: "weekly",
-      priority: 0.7,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/location`,
-      lastModified: staticPageDate, // 위치 정보는 거의 변경되지 않음
+      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${baseUrl}/notices`,
-      lastModified: dynamicContentDate, // 공지사항은 자주 업데이트됨
+      lastModified: now,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/faq`,
-      lastModified: staticPageDate, // FAQ는 가끔 업데이트됨
-      changeFrequency: "monthly",
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 0.7,
     },
   ];
+
+  // 동적 페이지들 (공지사항, 아카이브)
+  let dynamicPages: MetadataRoute.Sitemap = [];
+
+  try {
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // 공지사항 목록 가져오기
+    const { data: notices } = await supabase
+      .from("notices")
+      .select("id, date")
+      .order("date", { ascending: false });
+
+    if (notices) {
+      const noticePages = notices.map((notice) => ({
+        url: `${baseUrl}/notices/${notice.id}`,
+        lastModified: notice.date ? new Date(notice.date) : now,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      }));
+      dynamicPages = [...dynamicPages, ...noticePages];
+    }
+
+    // 아카이브 목록 가져오기
+    const { data: archives } = await supabase
+      .from("archives")
+      .select("id, created_at")
+      .order("created_at", { ascending: false });
+
+    if (archives) {
+      const archivePages = archives.map((archive) => ({
+        url: `${baseUrl}/archive/${archive.id}`,
+        lastModified: archive.created_at ? new Date(archive.created_at) : now,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      }));
+      dynamicPages = [...dynamicPages, ...archivePages];
+    }
+  } catch (error) {
+    console.error("Error fetching dynamic pages for sitemap:", error);
+  }
+
+  return [...staticPages, ...dynamicPages];
 }
