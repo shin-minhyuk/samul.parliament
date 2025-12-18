@@ -57,45 +57,20 @@ export default function KakaoCallbackPage() {
   }, [searchParams, router]);
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "100vh",
-        gap: "16px",
-      }}
-    >
+    <div className="flex flex-col items-center justify-center min-h-screen gap-4">
       {error ? (
         <>
-          <p style={{ color: "#e53e3e", fontSize: "16px" }}>{error}</p>
-          <p style={{ color: "#718096", fontSize: "14px" }}>
+          <p className="text-center text-base text-[#e53e3e]">{error}</p>
+          <p className="text-center text-base text-[#718096]">
             잠시 후 메인 페이지로 이동합니다...
           </p>
         </>
       ) : (
         <>
-          <div
-            style={{
-              width: "40px",
-              height: "40px",
-              border: "3px solid #FEE500",
-              borderTopColor: "transparent",
-              borderRadius: "50%",
-              animation: "spin 1s linear infinite",
-            }}
-          />
-          <p style={{ color: "#4a5568", fontSize: "16px" }}>
+          <div className="w-10 h-10 border-[3px] border-[#FEE500] border-t-transparent rounded-full animate-spin" />
+          <p className="text-center text-base text-[#4a5568]">
             카카오 로그인 처리 중...
           </p>
-          <style jsx>{`
-            @keyframes spin {
-              to {
-                transform: rotate(360deg);
-              }
-            }
-          `}</style>
         </>
       )}
     </div>
