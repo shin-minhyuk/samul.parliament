@@ -141,7 +141,6 @@ export default function SupabaseAuthCheck({
     );
   }
 
-  // 관리자로 인증된 경우 관리자 헤더와 함께 자식 컴포넌트 렌더링
   const handleLogout = async () => {
     try {
       await supabase.auth.signOut();

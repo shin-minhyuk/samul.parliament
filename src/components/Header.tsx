@@ -5,6 +5,7 @@ import { useState } from "react";
 import Sidebar from "./Sidebar";
 import { useBanner } from "@/context/BannerContext";
 import Logo from "./Logo";
+import KakaoLoginButton from "./KakaoLoginButton";
 
 export default function Header() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -50,8 +51,10 @@ export default function Header() {
             <Logo className="mb-1" />
           </div>
 
-          {/* Right - Empty space for balance */}
-          <div className="w-[100px]"></div>
+          {/* Right - Kakao Login */}
+          <div className="flex w-[100px] justify-end">
+            <KakaoLoginButton size="small" />
+          </div>
         </div>
       </header>
 
