@@ -108,82 +108,6 @@ export const metadata: Metadata = {
   category: "환경,지속가능성,사회운동",
 };
 
-// JSON-LD 구조화 데이터
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "사물의 의회",
-  alternateName: "사물의 의회 2025",
-  url: "https://samulparliament.com",
-  logo: "https://samulparliament.com/images/twitter-image.jpeg",
-  description:
-    "비인간 존재들의 권리와 발언권을 고민하는 새로운 기후 민주주의 프로젝트",
-  foundingDate: "2025",
-  sameAs: [],
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    availableLanguage: "Korean",
-  },
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "사물의 의회 2025",
-  alternateName: "사물의회",
-  url: "https://samulparliament.com",
-  description:
-    "비인간 존재들의 권리와 발언권을 고민하는 '사물의 의회 2025'에서 자연과 기술이 조화롭게 공존하는 미래를 함께 만들어갑니다.",
-  inLanguage: "ko-KR",
-  publisher: {
-    "@type": "Organization",
-    name: "사물의 의회 조직위원회",
-  },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: "https://samulparliament.com/search?q={search_term_string}",
-    },
-    "query-input": "required name=search_term_string",
-  },
-};
-
-const eventJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Event",
-  name: "사물의 의회 2025",
-  description:
-    "인간과 비인간이 함께 만드는 새로운 기후 민주주의 - 비인간 존재들의 권리와 발언권을 고민하는 프로젝트",
-  startDate: "2025-01-01",
-  endDate: "2025-12-31",
-  eventStatus: "https://schema.org/EventScheduled",
-  eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
-  location: {
-    "@type": "Place",
-    name: "서울",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "서울",
-      addressCountry: "KR",
-    },
-  },
-  organizer: {
-    "@type": "Organization",
-    name: "사물의 의회 조직위원회",
-    url: "https://samulparliament.com",
-  },
-  image: "https://samulparliament.com/images/twitter-image.jpeg",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "KRW",
-    availability: "https://schema.org/SoldOut",
-    url: "https://samulparliament.com/recruitment",
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -192,18 +116,6 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
-        />
       </head>
       <body className={`antialiased`}>
         <BannerProvider>
